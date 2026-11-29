@@ -1,0 +1,333 @@
+/* Лабораторная работа № 3 — простое единое оформление сайта */
+:root {
+  --main: #526b52;
+  --main-dark: #394b39;
+  --page: #f5f5f0;
+  --card: #ffffff;
+  --text: #303830;
+  --border: #d7ddd2;
+  --highlight: #edf2e7;
+  --warning: #8b3d35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 5%;
+  color: white;
+  background: var(--main);
+}
+
+#logo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--main-dark);
+  background: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.header-copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.25;
+}
+
+h1 {
+  margin: 0;
+  color: white;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.header-description {
+  margin: 0.4rem 0 0;
+  color: #f0f3ed;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.6rem;
+  background: #e7eadf;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav a {
+  padding: 0.5rem 0.85rem;
+  color: var(--main-dark);
+  text-decoration: none;
+  border-radius: 0.25rem;
+}
+
+.site-nav a:visited {
+  color: #526052;
+}
+
+.site-nav a:hover {
+  color: white;
+  background: var(--main);
+  text-decoration: underline;
+}
+
+.site-nav a:active {
+  color: white;
+  background: var(--main-dark);
+}
+
+.site-nav a:focus-visible,
+a:focus-visible {
+  outline: 2px solid #b77b26;
+  outline-offset: 2px;
+}
+
+.site-nav a.current {
+  color: white;
+  background: var(--main-dark);
+}
+
+main {
+  flex: 1;
+  width: min(64rem, 92%);
+  margin: 1.5rem auto;
+}
+
+section, article, aside {
+  margin-bottom: 1rem;
+  padding: 1.2rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+}
+
+section {
+  border-left: 4px solid var(--main);
+}
+
+article {
+  border-top: 2px solid #aab7a2;
+}
+
+aside {
+  background: var(--highlight);
+  border-left: 4px solid #aab7a2;
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--main-dark);
+  font-size: 1.5rem;
+}
+
+h3 {
+  color: var(--main);
+  font-size: 1.15rem;
+}
+
+p {
+  margin: 0 0 0.8rem;
+  text-align: justify;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+ul {
+  padding-left: 1.4rem;
+  list-style-type: square;
+}
+
+ol {
+  padding-left: 1.4rem;
+}
+
+li {
+  margin-bottom: 0.45rem;
+}
+
+li::marker {
+  color: var(--main);
+}
+
+a {
+  color: #385d43;
+}
+
+a:hover {
+  color: var(--warning);
+}
+
+.important {
+  color: var(--warning);
+  font-weight: bold;
+}
+
+.highlight {
+  padding: 0.7rem;
+  background: var(--highlight);
+  border-left: 3px solid var(--main);
+}
+
+blockquote {
+  margin: 1rem 0 0;
+  padding: 0.8rem 1rem;
+  background: #f3f4ef;
+  border-left: 3px solid var(--main);
+  font-style: italic;
+}
+
+.hobby-list > li {
+  padding-bottom: 0.7rem;
+}
+
+.hobby-image {
+  display: block;
+  width: min(100%, 20rem);
+  height: auto;
+  margin: 0.7rem 0;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+}
+
+.info-card {
+  padding: 0.7rem;
+  background: #f5f6f1;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+}
+
+.tag {
+  display: inline-block;
+  margin: 0.15rem;
+  padding: 0.2rem 0.55rem;
+  color: var(--main-dark);
+  background: #e7eadf;
+  border-radius: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.site-footer {
+  margin-top: 1rem;
+  padding: 1rem;
+  color: white;
+  text-align: center;
+  background: var(--main-dark);
+}
+
+.site-footer p {
+  margin: 0.2rem 0;
+  text-align: center;
+}
+
+.sps-page {
+  --main: #4e6a5a;
+  --main-dark: #34483d;
+  --highlight: #eaf1e8;
+  --border: #d1ddd3;
+}
+
+.sps-page .site-header {
+  background: var(--main-dark);
+}
+
+.sps-page section {
+  background: #fbfcf9;
+}
+
+.sps-page aside {
+  background: var(--highlight);
+}
+
+.sps-page table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  background: white;
+}
+
+.sps-page th,
+.sps-page td {
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sps-page th {
+  color: white;
+  background: var(--main);
+}
+
+.sps-page tbody tr:nth-child(even) {
+  background: #f2f5ef;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 1.2rem 1rem;
+  }
+
+  .site-nav {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .site-nav a {
+    text-align: center;
+  }
+
+  main {
+    width: 94%;
+    margin: 1rem auto;
+  }
+
+  section, article, aside {
+    padding: 0.9rem;
+  }
+
+  .sps-page th,
+  .sps-page td {
+    padding: 0.4rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Лабораторная работа №6: формы и таблицы */
+.lab-form{display:grid;gap:.7rem;max-width:42rem}.lab-form label{font-weight:600}.lab-form input:not([type=radio]):not([type=checkbox]):not([type=file]),.lab-form textarea,.lab-form select{width:100%;padding:.65rem;border:1px solid var(--border);border-radius:.35rem;background:white;color:var(--text)}.lab-form input:focus,.lab-form textarea:focus,.lab-form select:focus{outline:3px solid #c5d5bf;border-color:var(--main)}.lab-form input:disabled{background:#eee;color:#777}.lab-form input:invalid:not(:placeholder-shown){border-color:#a64d43}.lab-form button{width:max-content;padding:.7rem 1rem;background:var(--main-dark);color:white;border:0;border-radius:.35rem;cursor:pointer}.lab-form button:hover{filter:brightness(1.15)}.lab-form fieldset{border:1px solid var(--border);border-radius:.5rem;padding:1rem}.lab-form legend{font-weight:bold;color:var(--main-dark)}.inline-options{display:flex;gap:1rem;flex-wrap:wrap}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:1rem 0}caption{text-align:left;font-weight:bold;color:var(--main-dark);padding:.5rem}th,td{padding:.7rem;border:1px solid var(--border);text-align:left;vertical-align:top}thead th{background:var(--main-dark);color:white}tbody tr:nth-child(even){background:var(--highlight)}tbody tr:hover{background:#e3eadc}
