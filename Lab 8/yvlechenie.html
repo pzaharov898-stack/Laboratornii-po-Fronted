@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Мои увлечения: спорт и C++.">
+  <title>Увлечения | Личный сайт</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-enter">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+  <header class="site-header">
+    <div id="logo" aria-label="Личный сайт">ПЗ</div>
+    <div class="header-copy">
+      <p class="eyebrow">Свободное время</p>
+      <h1>Мои увлечения</h1>
+      <p class="header-description">Спорт и программирование.</p>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a href="about.html">О себе</a>
+    <a href="friends.html">Друзья</a>
+    <a class="current" aria-current="page" href="yvlechenie.html">Увлечения</a>
+    <a href="gruppa.html">Группа</a>
+    <a href="sps.html">СПС</a>
+  </nav>
+  <main id="main-content" class="page-content">
+    <section>
+      <h2>Чем я увлекаюсь</h2>
+      <p>У меня есть увлечения, которые помогают мне расслабиться и узнавать что-то новое.</p>
+    </section>
+    <article>
+      <ol class="hobby-list">
+        <li>
+          <h3>Спорт</h3>
+          <p>Мне нравится спорт: он помогает поддерживать активность, развивать дисциплину, выносливость и умение работать на результат.</p>
+          <div class="info-card"><span class="tag">Активность</span><span class="tag">Дисциплина</span><span class="tag">Командная работа</span></div>
+        </li>
+        <li>
+          <h3>Язык программирования C++</h3>
+          <p>В свободное время мне также нравится изучать новый для меня язык программирования C++ и разбираться в том, как работают программы.</p>
+          <div class="info-card"><span class="tag">C++</span><span class="tag">Алгоритмы</span><span class="tag">Разработка</span></div>
+        </li>
+      </ol>
+    </article>
+    <aside>
+      <h2>Баланс интересов</h2>
+      <p>Спорт развивает дисциплину и настойчивость, а программирование учит логически мыслить и последовательно решать задачи.</p>
+    </aside>
+  
+    <article><h2>Сравнение увлечений</h2><div class="table-wrap"><table><caption>Увлечения и развиваемые навыки</caption><thead><tr><th>Увлечение</th><th>Описание</th><th>Навыки</th></tr></thead><tbody><tr><td>Спорт</td><td>Тренировки и активный отдых</td><td>Дисциплина, выносливость</td></tr><tr><td>C++</td><td>Изучение языка и программ</td><td>Логика, алгоритмы</td></tr></tbody></table></div></article>
+
+
+    <article class="interactive-gallery" data-reveal>
+      <h2>Фотогалерея спорта</h2>
+      <p>В галерее представлены четыре фотографии: бег, футбол, тренировка в зале и баскетбол. Нажмите на миниатюру, чтобы открыть фотографию крупнее.</p>
+      <figure class="gallery-feature">
+        <img id="gallery-main" class="gallery-main" src="assets/photos/sport-running.jpg" alt="Беговая тренировка в парке">
+        <figcaption id="gallery-caption">Бег — активный отдых на свежем воздухе.</figcaption>
+      </figure>
+      <div class="gallery-thumbs" role="group" aria-label="Выбор фотографии">
+        <button type="button" class="gallery-thumb is-selected" data-image="assets/photos/sport-running.jpg" data-alt="Беговая тренировка в парке" data-caption="Бег — активный отдых на свежем воздухе.">
+          <img src="assets/photos/sport-running.jpg" alt="" loading="lazy"><span>Бег</span>
+        </button>
+        <button type="button" class="gallery-thumb" data-image="assets/photos/sport-football.jpg" data-alt="Игра в футбол на искусственном поле" data-caption="Футбол — командная игра и взаимодействие.">
+          <img src="assets/photos/sport-football.jpg" alt="" loading="lazy"><span>Футбол</span>
+        </button>
+        <button type="button" class="gallery-thumb" data-image="assets/photos/sport-gym.jpg" data-alt="Тренажёрный зал со спортивным оборудованием" data-caption="Тренажёрный зал — место для силовых упражнений.">
+          <img src="assets/photos/sport-gym.jpg" alt="" loading="lazy"><span>Тренажёрный зал</span>
+        </button>
+        <button type="button" class="gallery-thumb" data-image="assets/photos/sport-basketball.jpg" data-alt="Баскетбол на открытой площадке" data-caption="Баскетбол — скорость, точность и командная работа.">
+          <img src="assets/photos/sport-basketball.jpg" alt="" loading="lazy"><span>Баскетбол</span>
+        </button>
+      </div>
+    </article>
+    <article class="todo-panel" data-reveal>
+      <h2>Мой список задач</h2>
+      <p>Добавляйте задачи, отмечайте выполненные и удаляйте ненужные. Список сохраняется в браузере.</p>
+      <form id="todo-form" class="inline-form"><label for="todo-input">Новая задача</label><input id="todo-input" type="text" maxlength="100" required placeholder="Например, повторить JavaScript"><button type="submit">Добавить задачу</button></form>
+      <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+      <p id="todo-empty" class="muted-note">Пока задач нет.</p>
+    </article>
+
+  </main>
+  <footer class="site-footer"><p>Личный учебный сайт · 2026</p></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>

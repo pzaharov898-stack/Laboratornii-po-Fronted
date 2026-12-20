@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Краткая биография и навыки.">
+  <title>О себе | Личный сайт</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-enter">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+  <header class="site-header">
+    <div id="logo" aria-label="Личный сайт">ПЗ</div>
+    <div class="header-copy">
+      <p class="eyebrow">Личный сайт</p>
+      <h1>Обо мне</h1>
+      <p class="header-description">Немного о моём образовании и навыках.</p>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a class="current" aria-current="page" href="about.html">О себе</a>
+    <a href="friends.html">Друзья</a>
+    <a href="yvlechenie.html">Увлечения</a>
+    <a href="gruppa.html">Группа</a>
+    <a href="sps.html">СПС</a>
+  </nav>
+  <main id="main-content" class="page-content">
+    <section class="profile-section">
+      <div class="profile-photo-wrap">
+        <img class="profile-photo" src="assets/user/profile.webp" alt="Фотография автора личного учебного сайта">
+      </div>
+      <div class="profile-intro">
+        <h2>Биография</h2>
+        <p>Павел Захаров · студент направления «Программная инженерия».</p>
+        <button type="button" class="action-button" id="details-toggle" aria-expanded="false" aria-controls="bio-details">Показать подробности</button>
+        <div id="bio-details" class="toggle-content" hidden>
+          <p>Меня зовут Павел Захаров. Я учусь на первом курсе по направлению «Программная инженерия».</p>
+          <p>Я закончил школу № 8 в селе Горькая Балка.</p>
+        </div>
+      </div>
+    </section>
+    <article>
+      <h2>Навыки</h2>
+      <p>Ниже перечислены приложения и инструменты, с которыми я научился работать на базовом уровне во время обучения.</p>
+      <div class="technology-gallery" aria-label="Логотипы используемых технологий">
+        <figure class="technology-item">
+          <img src="assets/user/cpp-logo.webp" alt="Логотип языка программирования C++" loading="lazy">
+          <figcaption>C++</figcaption>
+        </figure>
+        <figure class="technology-item">
+          <img src="assets/user/visual-studio.webp" alt="Логотип Visual Studio" loading="lazy">
+          <figcaption>Visual Studio</figcaption>
+        </figure>
+        <figure class="technology-item">
+          <img src="assets/user/github-logo.webp" alt="Логотип GitHub" loading="lazy">
+          <figcaption>GitHub</figcaption>
+        </figure>
+      </div>
+      <ol>
+        <li><strong>Visual Studio</strong> — среда разработки.</li>
+        <li><strong>Git / GitHub</strong> — инструменты для контроля версий и хранения проектов.</li>
+      </ol>
+      <p><span class="tag">Программирование</span><span class="tag">Контроль версий</span><span class="tag">Обучение</span></p>
+    </article>
+    <aside>
+      <h2>Цель</h2>
+      <p>Продолжать развивать навыки программирования и научиться создавать понятные, удобные веб-страницы.</p>
+    </aside>
+  
+    <article><h2>Таблица навыков</h2><div class="table-wrap"><table><caption>Инструменты, изучаемые в рамках обучения</caption><thead><tr><th>Навык</th><th>Уровень</th><th>Применение</th></tr></thead><tbody><tr><td>HTML</td><td>Начальный</td><td>Разметка страниц</td></tr><tr><td>CSS</td><td>Начальный</td><td>Оформление интерфейса</td></tr><tr><td>Git/GitHub</td><td>Начальный</td><td>Контроль версий</td></tr><tr><td>Visual Studio</td><td>Начальный</td><td>Среда разработки</td></tr></tbody></table></div></article>
+
+  </main>
+  <footer class="site-footer"><p>Личный учебный сайт · 2026</p></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
