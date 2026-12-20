@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Технологическая заметка об интеграции через Kafka и RabbitMQ.">
+  <title>СПС: Kafka и RabbitMQ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-enter sps-page">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+  <header class="site-header">
+    <div id="logo" aria-label="Технологический раздел">SPS</div>
+    <div class="header-copy">
+      <p class="eyebrow">Инженерия сложных программных систем</p>
+      <h1>Асинхронная интеграция через Kafka и RabbitMQ</h1>
+      <p class="header-description">Кратко о брокерах сообщений и обмене данными между сервисами.</p>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a href="about.html">О себе</a>
+    <a href="friends.html">Друзья</a>
+    <a href="yvlechenie.html">Увлечения</a>
+    <a href="gruppa.html">Группа</a>
+    <a class="current" aria-current="page" href="sps.html">СПС</a>
+  </nav>
+  <main id="main-content" class="page-content">
+    <section>
+      <h2>О теме</h2>
+      <p>В больших системах сервисы часто обмениваются данными друг с другом. Если один сервис ждёт ответа от другого, то при его сбое может остановиться вся цепочка. Чтобы снизить связанность сервисов, используют <strong class="important">брокеры сообщений</strong>: они передают сообщения между компонентами и позволяют отправителю и получателю работать независимо.</p>
+      <p>Для таких задач применяют, в частности, <em>Apache Kafka</em> и <em>RabbitMQ</em>.</p>
+      <p class="highlight">Асинхронный обмен помогает разделить отправку сообщения и его обработку, но требует продуманной обработки ошибок и повторных доставок.</p>
+    </section>
+    <article>
+      <h2>Где что используют</h2>
+      <table>
+        <thead><tr><th>Технология</th><th>Основное назначение</th><th>Особенность</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Apache Kafka</strong></td><td>Потоки событий и большие объёмы данных</td><td>Хранение событий в топиках и чтение потребителями</td></tr>
+          <tr><td><strong>RabbitMQ</strong></td><td>Очереди задач и маршрутизация сообщений</td><td>Гибкая доставка сообщений через очереди и обменники</td></tr>
+        </tbody>
+      </table>
+      <h3>Ключевые компоненты</h3>
+      <ul>
+        <li><strong>Producer</strong> — отправитель сообщения.</li>
+        <li><strong>Broker</strong> — посредник, принимающий и передающий сообщения.</li>
+        <li><strong>Consumer</strong> — получатель и обработчик сообщения.</li>
+        <li><strong>Queue / Topic</strong> — механизм организации и распределения сообщений.</li>
+      </ul>
+    </article>
+    <aside>
+      <h2>Что важно учесть в архитектуре</h2>
+      <p>При выборе технологии оценивают требования к пропускной способности, порядку обработки, сохранности сообщений, повторной доставке и наблюдаемости системы.</p>
+      <p><span class="tag">Надёжность</span><span class="tag">Масштабирование</span><span class="tag">Мониторинг</span></p>
+    </aside>
+  
+
+    <section class="architecture-panel" aria-labelledby="architecture-title">
+      <h2 id="architecture-title">Анимированная схема обмена сообщениями</h2>
+      <p>Схема показывает путь события от отправителя через брокер к сервису-получателю. Движущиеся маркеры условно обозначают передачу сообщений.</p>
+      <div class="flow-diagram" role="img" aria-label="Producer отправляет сообщение в Broker, затем Consumer получает и обрабатывает его">
+        <article class="flow-node producer-node">
+          <span class="node-icon" aria-hidden="true">P</span>
+          <h3>Producer</h3>
+          <p>Формирует событие</p>
+          <span class="node-status status-ok">Норма</span>
+        </article>
+        <div class="flow-link" aria-hidden="true"><span class="data-packet"></span></div>
+        <article class="flow-node broker-node">
+          <span class="node-icon" aria-hidden="true">B</span>
+          <h3>Broker</h3>
+          <p>Принимает и маршрутизирует</p>
+          <span class="node-status status-warn">Нагрузка</span>
+        </article>
+        <div class="flow-link" aria-hidden="true"><span class="data-packet packet-delay"></span></div>
+        <article class="flow-node consumer-node">
+          <span class="node-icon" aria-hidden="true">C</span>
+          <h3>Consumer</h3>
+          <p>Обрабатывает сообщение</p>
+          <span class="node-status status-ok">Норма</span>
+        </article>
+      </div>
+      <div class="legend-row">
+        <span><i class="legend-dot dot-green"></i> Норма</span>
+        <span><i class="legend-dot dot-yellow"></i> Предупреждение</span>
+        <span><i class="legend-dot dot-red"></i> Тревога</span>
+      </div>
+    </section>
+    <section class="telemetry-panel" aria-labelledby="telemetry-title">
+      <h2 id="telemetry-title">Мониторинг телеметрии</h2>
+      <p>Демонстрационные показатели условные и используются для визуализации состояний интерфейса.</p>
+      <div class="telemetry-grid">
+        <article class="metric-card">
+          <span class="metric-label">Сообщения в очереди</span>
+          <strong class="metric-value">24</strong>
+          <span class="metric-state state-normal">Норма</span>
+          <div class="meter"><span style="--level: 42%"></span></div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Время обработки</span>
+          <strong class="metric-value">120 <small>мс</small></strong>
+          <span class="metric-state state-warning">Предупреждение</span>
+          <div class="meter meter-warning"><span style="--level: 68%"></span></div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Ошибки доставки</span>
+          <strong class="metric-value">2</strong>
+          <span class="metric-state state-alert">Тревога</span>
+          <div class="meter meter-alert"><span style="--level: 82%"></span></div>
+        </article>
+      </div>
+      <p class="telemetry-note"><span class="pulse-indicator" aria-hidden="true"></span> Индикаторы демонстрируют три состояния мониторинга: нормальное, предупредительное и аварийное.</p>
+    </section>
+
+    <article><h2>Реестр компонентов</h2><div class="table-wrap"><table><caption>Компоненты архитектуры</caption><thead><tr><th>Компонент</th><th>Назначение</th><th>Технология</th></tr></thead><tbody><tr><td>Producer</td><td>Отправка сообщения</td><td>API / Kafka</td></tr><tr><td>Broker</td><td>Приём и маршрутизация</td><td>Kafka / RabbitMQ</td></tr><tr><td>Consumer</td><td>Обработка сообщения</td><td>Сервис приложения</td></tr></tbody></table></div></article>
+    <article><h2>Матрица взаимодействия</h2><div class="table-wrap"><table><caption>Обмен между компонентами</caption><thead><tr><th>Источник</th><th>Интерфейс</th><th>Получатель</th><th>Данные</th></tr></thead><tbody><tr><td>Сервис заказов</td><td>Kafka topic</td><td>Сервис аналитики</td><td>Событие заказа</td></tr><tr><td>Producer</td><td>AMQP</td><td>RabbitMQ</td><td>Задача обработки</td></tr><tr><td>Broker</td><td>Queue</td><td>Consumer</td><td>Сообщение</td></tr></tbody></table></div></article>
+    <article><h2>Контрольные показатели</h2><div class="table-wrap"><table><caption>Пример мониторинга</caption><thead><tr><th>Показатель</th><th>Значение</th><th>Статус</th></tr></thead><tbody><tr><td>Сообщения в очереди</td><td>24</td><td>Норма</td></tr><tr><td>Время обработки</td><td>120 мс</td><td>Норма</td></tr><tr><td>Ошибки доставки</td><td>2</td><td>Проверка</td></tr></tbody></table></div></article>
+    <article><h2>Настройки подключения</h2><form class="lab-form"><fieldset><legend>Параметры</legend><label for="component">Компонент</label><select id="component"><option>Producer</option><option>Broker</option><option>Consumer</option></select><label for="retry">Повторные попытки</label><input id="retry" type="number" min="0" max="10" value="3"><label for="note">Комментарий</label><textarea id="note" rows="3"></textarea><button type="submit">Сохранить</button></fieldset></form></article>
+
+  </main>
+  <footer class="site-footer"><p>Учебная страница по дисциплине «Введение во frontend-разработку».</p></footer>
+</body>
+</html>
